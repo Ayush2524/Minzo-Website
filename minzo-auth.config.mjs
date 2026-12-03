@@ -15,6 +15,7 @@ export function withMinzoAuth(config = {}) {
       const existing = oldRewrites ? await oldRewrites() : [];
       const rules = [
         {source:'/signin',destination:'/signin.html'},
+        {source:'/stats',destination:'/stats.html'},
         {source:'/auth/minzo-callback',destination:'/api/minzo-auth?action=callback'},
         ...['index.html','app.js','style.css','content.json'].map(file => ({source:`/journey/${file}`,destination:`/api/minzo-journey?file=${file}`})),
         {source:'/journey',destination:'/api/minzo-journey?file=index.html'},
@@ -30,6 +31,8 @@ export function withMinzoAuth(config = {}) {
         {source:'/signin(.*)',headers:[{key:'Cache-Control',value:'no-store'}]},
         {source:'/api/minzo-auth',headers:[{key:'Cache-Control',value:'no-store'}]},
         {source:'/api/minzo-journey',headers:[{key:'Cache-Control',value:'no-store'}]},
+        {source:'/stats',headers:[{key:'Cache-Control',value:'public, max-age=300, stale-while-revalidate=86400'}]},
+        {source:'/stats/(.*)',headers:[{key:'Cache-Control',value:'public, max-age=300, stale-while-revalidate=86400'}]},
         {source:'/(.*)',headers:[
           {key:'X-Content-Type-Options',value:'nosniff'},
           {key:'Referrer-Policy',value:'strict-origin-when-cross-origin'},

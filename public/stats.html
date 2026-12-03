@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Referral stats · Minzo AI</title>
+  <meta name="description" content="Live installs and sign-ups from every Minzo AI share link.">
+  <meta name="theme-color" content="#fff9ef">
+  <link rel="icon" href="/logo/minzo-icon.png">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/stats/stats.css">
+</head>
+<body class="stats-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="brand" href="/" aria-label="Minzo AI home"><img src="/logo/minzo-icon.png" alt="" width="46" height="39"><span>minzo<span class="brand-ai">AI</span></span></a>
+    <span class="live-pill"><i aria-hidden="true"></i>Live<span class="long">· updates every minute</span></span>
+  </header>
+
+  <main id="main" class="wrap stats-main">
+    <section class="stats-hero" aria-labelledby="stats-title">
+      <div>
+        <div class="eyebrow"><span class="little-star" aria-hidden="true">✦</span> REFERRAL LINKS · TRACKING STATS</div>
+        <h1 id="stats-title">Every link.<br><span>Every little win.</span></h1>
+        <p class="stats-lede">Installs and sign-ups from each Minzo share link, split by Android and iOS.</p>
+      </div>
+      <div class="stats-meta" aria-live="polite"><span class="pill" id="data-badge" hidden>Sample data</span><span id="updated">Loading…</span></div>
+    </section>
+
+    <section id="state" class="state-card" role="status" aria-live="polite">
+      <img id="state-art" src="/journey/assets/mascot/owl/explain.png" alt="" width="110" height="120">
+      <div><h2 id="state-title">Fetching the links…</h2><p id="state-text">One moment while we count the little wins.</p></div>
+    </section>
+
+    <div id="dashboard" hidden>
+      <section class="kpi-grid" aria-label="Headline numbers">
+        <article class="kpi"><span class="tiny-label">TOTAL INSTALLS</span><strong id="kpi-installs">0</strong><small id="kpi-installs-split"></small></article>
+        <article class="kpi peach"><span class="tiny-label">TOTAL SIGN-UPS</span><strong id="kpi-signups">0</strong><small id="kpi-signups-split"></small></article>
+        <article class="kpi lavender"><span class="tiny-label">INSTALL → SIGN-UP</span><strong id="kpi-conversion">—</strong><small id="kpi-conversion-note"></small></article>
+        <article class="kpi"><span class="tiny-label">LINKS WITH ACTIVITY</span><strong id="kpi-links">0</strong><small id="kpi-links-note"></small></article>
+      </section>
+
+      <div class="chart-grid">
+        <section class="panel" aria-labelledby="top-title">
+          <div class="panel-head"><div><span class="tiny-label">LEADERBOARD</span><h2 id="top-title">Top links by installs</h2></div></div>
+          <div class="legend" aria-hidden="true"><span><i class="swatch android"></i>Android</span><span><i class="swatch ios"></i>iOS</span></div>
+          <div id="top-chart" class="bar-chart"></div>
+        </section>
+        <section class="panel" aria-labelledby="funnel-title">
+          <div class="panel-head"><div><span class="tiny-label">FUNNEL</span><h2 id="funnel-title">Installs to sign-ups</h2></div></div>
+          <div class="legend" aria-hidden="true"><span><i class="swatch android"></i>Android</span><span><i class="swatch ios"></i>iOS</span></div>
+          <div id="funnel-chart" class="bar-chart"></div>
+          <div class="platform-facts" id="platform-facts"></div>
+        </section>
+      </div>
+
+      <section class="panel" id="all-links" aria-labelledby="table-title">
+        <div class="panel-head"><div><span class="tiny-label">ALL LINKS</span><h2 id="table-title">Every tracking link</h2></div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th scope="col">Link</th>
+              <th scope="col" class="num">Installs</th>
+              <th scope="col" class="num">Sign-ups</th>
+              <th scope="col" class="num">Conversion</th>
+              <th scope="col">Created</th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="table-foot" id="table-foot"></p>
+      </section>
+    </div>
+    <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  </main>
+
+  <footer class="wrap footer"><a class="brand" href="/"><span>minzo<span class="brand-ai">AI</span></span></a><p>A little better, every day.</p><span>Live referral stats · minzoai.com</span></footer>
+  <script src="/stats/stats.js" defer></script>
+</body>
+</html>

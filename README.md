@@ -39,6 +39,8 @@ Or use `pnpm install --frozen-lockfile`, `pnpm test`, `pnpm build`, `pnpm dev` w
 | `app/api/` | Next.js server route adapters |
 | `minzo-auth.config.mjs` | Routes protected journey URLs before static file matching |
 | `supabase/website-signins.sql` | Optional website acquisition tracking |
+| `supabase/tracking-link-stats.sql` | Public function behind the `/stats` referral dashboard |
+| `public/stats.html`, `public/stats/` | Read-only referral link stats page at `/stats` |
 | `tests/auth.test.mjs` | Authentication and access-control checks |
 
 The existing redesign and story flow are retained. No additional motion-design work was added. See `TEST-REPORT.md` for validation and live-service limitations.
