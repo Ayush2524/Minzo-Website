@@ -57,6 +57,16 @@ For a website-specific acquisition list, run `supabase/website-signins.sql` in y
 
 This is acquisition tracking, not a marketing subscription or marketing automation. Auth Users is the primary account record; optional acquisition logging failures do not prevent sign-in. The counter is operational tracking, not an audit-grade event ledger.
 
+## Referral link stats page (`/stats`)
+
+`/stats` is a public, read-only page showing installs and sign-ups for every row of the `public.tracking_link_stats` view (Android/iOS split, conversion, leaderboard). It reads from `GET /api/minzo-stats`, which calls one database function with the publishable key; responses are cached at the CDN for about a minute and the page refreshes itself every minute.
+
+1. In the Supabase SQL Editor, run `supabase/tracking-link-stats.sql` once. It creates `public.minzo_tracking_link_stats()`, which returns only the per-link counts and is executable by `anon`. The view itself stays closed to the publishable key.
+2. Deploy. No new environment variables are needed beyond `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`.
+3. Open `/stats`. Before step 1 is done, the page shows a friendly "stats are on their way" message. `/stats?demo=1` previews the layout with sample links.
+
+Everything on that page, including link labels and codes, is visible to anyone with the URL.
+
 ## 5. Check the deployed result
 
 Use a signed-out or private browser window on the configured domain:

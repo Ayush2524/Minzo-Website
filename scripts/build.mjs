@@ -1,7 +1,7 @@
 import { access, readFile } from 'node:fs/promises';
 import { constants } from 'node:fs';
 // Fail the build if an essential asset or one of the protected files is missing.
-for (const file of ['public/index.html','public/signin.html','public/auth/client.js','public/auth/gate.js','public/auth/signin.js','public/auth/journey-session.js','private/journey/index.html','private/journey/app.js','private/journey/style.css','private/journey/content.json','public/journey/assets/GeistVF.woff']) {
+for (const file of ['public/index.html','public/signin.html','public/auth/client.js','public/auth/gate.js','public/auth/signin.js','public/auth/journey-session.js','public/stats.html','public/stats/stats.js','public/stats/stats.css','private/journey/index.html','private/journey/app.js','private/journey/style.css','private/journey/content.json','public/journey/assets/GeistVF.woff']) {
   await access(file,constants.R_OK);
 }
 JSON.parse(await readFile('private/journey/content.json','utf8'));
