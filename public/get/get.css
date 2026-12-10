@@ -1,0 +1,31 @@
+/* Styles for /get.html. External file: the site's CSP (minzo-auth.config.mjs)
+   is style-src 'self', which blocks inline <style>. */
+  :root {
+    --bg: #ffffff; --text: #1c1c1c; --muted: #5f5f5f; --brand: #7c3aed; --brand-ink: #ffffff;
+    --card: #f5f2fb; --border: #e6e0f3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1c1c1c; --text: #ffffff; --muted: #bbbbbb; --brand: #ad87ed; --brand-ink: #1c1c1c; --card: #262626; --border: #3a3937; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
+  }
+  main { width: 100%; max-width: 400px; text-align: center; }
+  .logo { width: 88px; height: 88px; border-radius: 22px; }
+  h1 { font-size: 28px; margin: 20px 0 8px; }
+  p { color: var(--muted); line-height: 1.5; margin: 0 0 24px; }
+  .btn {
+    display: block; width: 100%; padding: 16px; border-radius: 999px; border: 0;
+    background: var(--brand); color: var(--brand-ink); font-size: 17px; font-weight: 600;
+    text-decoration: none; cursor: pointer; margin-bottom: 12px; font-family: inherit;
+  }
+  .btn.secondary { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+  .note {
+    font-size: 14px; color: var(--muted); background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 12px 14px; margin-top: 8px; line-height: 1.45;
+  }
+  [hidden] { display: none !important; }
